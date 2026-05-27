@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda de Contactos</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f0f2f5; color: #333; }
+
+    header {
+      background: #2563eb; color: #fff; padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    header h1 { font-size: 1.4rem; }
+    header a { color: #fff; text-decoration: none; background: #1d4ed8;
+               padding: 8px 16px; border-radius: 6px; font-size: 0.9rem; }
+    header a:hover { background: #1e40af; }
+
+    .container { max-width: 900px; margin: 32px auto; padding: 0 16px; }
+
+    .flash { padding: 10px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 0.9rem; }
+    .flash.success { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    .flash.error   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    {% block extra_style %}{% endblock %}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📒 Agenda de Contactos</h1>
+    <a href="{{ url_for('new_contact') }}">+ Nuevo Contacto</a>
+  </header>
+
+  <div class="container">
+    {% for msg in get_flashed_messages(with_categories=True) %}
+      <div class="flash {{ msg[0] }}">{{ msg[1] }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

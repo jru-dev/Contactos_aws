@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block extra_style %}
+.card {
+  background: #fff; border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.1); padding: 32px;
+  max-width: 520px; margin: 0 auto;
+}
+.card h2 { font-size: 1.15rem; margin-bottom: 24px; color: #1e3a8a; }
+
+.field { margin-bottom: 18px; }
+.field label { display: block; font-size: 0.85rem; color: #6b7280; margin-bottom: 5px; }
+.field input {
+  width: 100%; padding: 10px 14px; border: 1px solid #d1d5db;
+  border-radius: 6px; font-size: 0.95rem;
+}
+.field input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px #dbeafe; }
+.required { color: #ef4444; }
+
+.btn-row { display: flex; gap: 10px; margin-top: 24px; }
+.btn-save {
+  flex: 1; padding: 11px; background: #2563eb; color: #fff;
+  border: none; border-radius: 6px; font-size: 0.95rem; cursor: pointer;
+}
+.btn-save:hover { background: #1d4ed8; }
+.btn-cancel {
+  padding: 11px 20px; background: #e5e7eb; color: #374151;
+  border-radius: 6px; text-decoration: none; font-size: 0.95rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.btn-cancel:hover { background: #d1d5db; }
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>{{ action }} Contacto</h2>
+  <form method="post">
+    <div class="field">
+      <label>Nombre <span class="required">*</span></label>
+      <input type="text" name="name" required maxlength="100"
+             value="{{ contact.name if contact else '' }}" placeholder="Ej. María García">
+    </div>
+    <div class="field">
+      <label>Teléfono <span class="required">*</span></label>
+      <input type="text" name="phone" required maxlength="20"
+             value="{{ contact.phone if contact else '' }}" placeholder="Ej. +51 999 888 777">
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" name="email" maxlength="120"
+             value="{{ contact.email if contact else '' }}" placeholder="Ej. maria@email.com">
+    </div>
+    <div class="field">
+      <label>Dirección</label>
+      <input type="text" name="address" maxlength="200"
+             value="{{ contact.address if contact else '' }}" placeholder="Ej. Av. Lima 123">
+    </div>
+    <div class="btn-row">
+      <button class="btn-save" type="submit">💾 {{ action }}</button>
+      <a class="btn-cancel" href="{{ url_for('index') }}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
